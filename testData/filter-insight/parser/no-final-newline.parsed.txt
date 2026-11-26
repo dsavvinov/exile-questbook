@@ -1,0 +1,5 @@
+bom: no
+L1   block Show
+L2     condition Class "Maps"
+diagnostics:
+  (none)

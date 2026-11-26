@@ -1,0 +1,5 @@
+Show
+	Class "Maps"
+	MapTier >= 14
+
+Hide

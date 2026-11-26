@@ -1,0 +1,21 @@
+bom: no
+L1   comment  #===========
+L2   comment  # Section header
+L3   comment  #===========
+L4   blank
+L5   block Show  # %D8 $type->6l $tier->hightier
+L6     comment  # comment between header and rule
+L7     condition LinkedSockets number(6)  # inline comment
+L8     blank
+L9     condition Rarity word(Unique)
+L10    action SetFontSize number(45)
+L11  blank
+L12  comment  # comment after the last rule belongs to the top level
+L13  blank
+L14  comment  #Show # commented-out block
+L15  comment  #	Class "Maps"
+L16  block Hide  # two spaces before the comment
+L17    condition Class "Gloves"  #no space before comment
+L18    condition Rarity word(Normal)
+diagnostics:
+  (none)

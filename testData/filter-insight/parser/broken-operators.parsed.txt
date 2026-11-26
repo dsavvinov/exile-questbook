@@ -1,0 +1,7 @@
+bom: no
+L1   block Show
+L2     condition ItemLevel op(>=) operator(>=) number(3)
+L3     condition ItemLevel number(3) operator(<) number(4)
+diagnostics:
+  L2:15 UnexpectedToken: Unexpected operator ">="
+  L3:14 UnexpectedToken: Unexpected operator "<"

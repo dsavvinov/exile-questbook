@@ -1,0 +1,39 @@
+# You can add comments in filters by placing them behind a # on a new line.
+# This is a comment - The client will ignore this.
+Hide
+    BaseType Flask
+    Quality < 10
+Show
+    BaseType Flask
+Show
+    Rarity >= Rare
+Show
+    DropLevel >= 70
+Hide
+    BaseType "Scroll of Wisdom"
+Show
+    Class Map Currency
+Show
+    Class Gem
+    PlayAlertSound 4 75
+Show
+    Quality 20
+    SetTextColor 0 0 255
+Show
+    Sockets 6
+    SetBorderColor 255 0 0 
+Show
+    LinkedSockets >= 5
+    SetFontSize 45
+Hide
+
+# A Yellow border for Chaos recipe items
+Show
+    ItemLevel >= 60
+    ItemLevel <= 74 # this line is now obsolete;
+    Rarity Rare
+    SetBorderColor 255 200 0
+Show
+    SocketGroup RGB
+    Height >2
+    Class Dagger Wand "Hand" Bow Stave Sceptre

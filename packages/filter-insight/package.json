@@ -1,0 +1,11 @@
+{
+  "name": "@questbook/filter-insight",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@questbook/test-support": "workspace:*"
+  }
+}

@@ -1,0 +1,3 @@
+Show
+	ItemLevel >= >= 3
+	ItemLevel 3 < 4

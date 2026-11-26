@@ -1,0 +1,8 @@
+bom: no
+L1   import "MyCustomRules.filter"
+L2   block Show
+L3     condition Class "Maps"
+L4   import "MyOptionalRules.filter" optional  # ends the block above
+L5   block Hide
+diagnostics:
+  (none)

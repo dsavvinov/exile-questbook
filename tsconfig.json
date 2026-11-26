@@ -1,4 +1,8 @@
 {
   "files": [],
-  "references": [{ "path": "packages/event-bus" }, { "path": "packages/test-support" }]
+  "references": [
+    { "path": "packages/event-bus" },
+    { "path": "packages/filter-insight" },
+    { "path": "packages/test-support" }
+  ]
 }

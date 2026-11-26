@@ -32,6 +32,12 @@ importers:
 
   packages/event-bus: {}
 
+  packages/filter-insight:
+    devDependencies:
+      '@questbook/test-support':
+        specifier: workspace:*
+        version: link:../test-support
+
   packages/test-support: {}
 
 packages:

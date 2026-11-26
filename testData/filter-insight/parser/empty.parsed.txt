@@ -1,0 +1,3 @@
+bom: no
+diagnostics:
+  (none)

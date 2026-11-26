@@ -1,0 +1,10 @@
+bom: no
+L1   import <missing>
+L2   import <missing>
+L3   import "a.filter"
+L4   import "a.filter" optional
+diagnostics:
+  L1:1 InvalidImport: Import expects a quoted file name
+  L2:8 InvalidImport: Import expects a quoted file name
+  L3:19 InvalidImport: Expected Optional, found "Maybe"
+  L4:28 InvalidImport: Unexpected "extra" after Import

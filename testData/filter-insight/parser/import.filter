@@ -1,0 +1,5 @@
+Import "MyCustomRules.filter"
+Show
+	Class "Maps"
+Import "MyOptionalRules.filter" Optional # ends the block above
+Hide

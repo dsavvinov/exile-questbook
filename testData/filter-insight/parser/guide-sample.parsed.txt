@@ -1,0 +1,42 @@
+bom: no
+L1   comment  # You can add comments in filters by placing them behind a # on a new line.
+L2   comment  # This is a comment - The client will ignore this.
+L3   block Hide
+L4     condition BaseType word(Flask)
+L5     condition Quality op(<) number(10)
+L6   block Show
+L7     condition BaseType word(Flask)
+L8   block Show
+L9     condition Rarity op(>=) word(Rare)
+L10  block Show
+L11    condition DropLevel op(>=) number(70)
+L12  block Hide
+L13    condition BaseType "Scroll of Wisdom"
+L14  block Show
+L15    condition Class word(Map) word(Currency)
+L16  block Show
+L17    condition Class word(Gem)
+L18    action PlayAlertSound number(4) number(75)
+L19  block Show
+L20    condition Quality number(20)
+L21    action SetTextColor number(0) number(0) number(255)
+L22  block Show
+L23    condition Sockets number(6)
+L24    action SetBorderColor number(255) number(0) number(0)
+L25  block Show
+L26    condition LinkedSockets op(>=) number(5)
+L27    action SetFontSize number(45)
+L28  block Hide
+L29  blank
+L30  comment  # A Yellow border for Chaos recipe items
+L31  block Show
+L32    condition ItemLevel op(>=) number(60)
+L33    condition ItemLevel op(<=) number(74)  # this line is now obsolete;
+L34    condition Rarity word(Rare)
+L35    action SetBorderColor number(255) number(200) number(0)
+L36  block Show
+L37    condition SocketGroup word(RGB)
+L38    condition Height op(>) number(2)
+L39    condition Class word(Dagger) word(Wand) "Hand" word(Bow) word(Stave) word(Sceptre)
+diagnostics:
+  (none)

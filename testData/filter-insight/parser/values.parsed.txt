@@ -1,0 +1,29 @@
+bom: no
+L1   block Show
+L2     condition BaseType op(==) "Offering to the Goddess" "Divine Orb"
+L3     condition Class word(Currency)
+L4     condition Rarity word(Normal) word(Magic) word(Rare)
+L5     condition HasExplicitMod op(>=) number(2) "Veil" "of the Order"
+L6     condition HasExplicitMod op(=) number(0) "Abyssal"
+L7     condition HasExplicitMod "Tyrannical"
+L8     condition HasInfluence word(Crusader) word(Elder)
+L9     condition Sockets op(>=) word(5GGG)
+L10    condition Sockets op(>=) word(AAAA)
+L11    condition SocketGroup "RRG"
+L12    condition Corrupted word(False)
+L13    action SetTextColor number(255) number(255) number(255)
+L14    action SetBorderColor number(255) number(0) number(0) number(255)
+L15    action SetFontSize number(45)
+L16    action PlayAlertSound number(3) number(300)
+L17    action CustomAlertSound "sounds/divine.mp3" number(300)
+L18    action MinimapIcon number(0) word(Red) word(Star)
+L19    action MinimapIcon number(-1)
+L20    action PlayEffect word(Red) word(Temp)
+L21    action DisableDropSound word(True)
+L22    continue Continue
+L23  block Hide
+L24    condition Class "Body Armours"
+L25  block Minimal
+L26    condition Class "Gloves"
+diagnostics:
+  (none)

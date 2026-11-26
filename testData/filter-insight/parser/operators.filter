@@ -1,0 +1,10 @@
+Show
+	ItemLevel == 86
+	ItemLevel = 86
+	ItemLevel != 86
+	Rarity ! Unique
+	AreaLevel < 68
+	AreaLevel <= 68
+	DropLevel > 50
+	DropLevel >= 50
+	Quality 20

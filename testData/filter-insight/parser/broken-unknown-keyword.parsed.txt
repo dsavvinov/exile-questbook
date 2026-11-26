@@ -1,0 +1,6 @@
+bom: no
+L1   block Show
+L2     unknown ItemLvl op(>=) number(86)
+L3     condition Class "Maps"
+diagnostics:
+  L2:2 UnknownKeyword: Unknown keyword "ItemLvl"

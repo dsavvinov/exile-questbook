@@ -1,0 +1,10 @@
+bom: no
+L1   block Show
+L2     continue Continue word(now)
+L3     unknown "Maps"
+L4     unknown >= number(5)
+diagnostics:
+  L1:6 UnexpectedToken: Unexpected "Hide" after Show
+  L2:11 UnexpectedToken: Unexpected "now" after Continue
+  L3:2 UnexpectedToken: Expected a keyword, found "Maps"
+  L4:2 UnexpectedToken: Expected a keyword, found ">="

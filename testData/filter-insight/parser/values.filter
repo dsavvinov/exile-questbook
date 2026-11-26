@@ -1,0 +1,26 @@
+Show
+	BaseType == "Offering to the Goddess" "Divine Orb"
+	Class Currency
+	Rarity Normal Magic Rare
+	HasExplicitMod >=2 "Veil" "of the Order"
+	HasExplicitMod =0 "Abyssal"
+	HasExplicitMod "Tyrannical"
+	HasInfluence Crusader Elder
+	Sockets >= 5GGG
+	Sockets >= AAAA
+	SocketGroup "RRG"
+	Corrupted False
+	SetTextColor 255 255 255
+	SetBorderColor 255 0 0 255
+	SetFontSize 45
+	PlayAlertSound 3 300
+	CustomAlertSound "sounds/divine.mp3" 300
+	MinimapIcon 0 Red Star
+	MinimapIcon -1
+	PlayEffect Red Temp
+	DisableDropSound True
+	Continue
+Hide
+	Class "Body Armours"
+Minimal
+	Class "Gloves"

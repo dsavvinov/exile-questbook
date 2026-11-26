@@ -1,0 +1,8 @@
+bom: no
+L1   block Show
+L2     condition Class "Maps"
+L3     condition MapTier op(>=) number(14)
+L4   blank
+L5   block Hide
+diagnostics:
+  (none)

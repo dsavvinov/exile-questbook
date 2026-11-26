@@ -1,0 +1,6 @@
+bom: no
+L1   block Show
+L2     condition BaseType op(==) invalid("Divine Orb)
+L3     condition Class "Currency"
+diagnostics:
+  L2:14 UnterminatedString: Unterminated string

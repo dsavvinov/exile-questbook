@@ -1,0 +1,13 @@
+bom: no
+L1   block Show
+L2     condition ItemLevel op(==) number(86)
+L3     condition ItemLevel op(=) number(86)
+L4     condition ItemLevel op(!=) number(86)
+L5     condition Rarity op(!) word(Unique)
+L6     condition AreaLevel op(<) number(68)
+L7     condition AreaLevel op(<=) number(68)
+L8     condition DropLevel op(>) number(50)
+L9     condition DropLevel op(>=) number(50)
+L10    condition Quality number(20)
+diagnostics:
+  (none)

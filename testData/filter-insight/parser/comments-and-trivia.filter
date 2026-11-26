@@ -1,0 +1,18 @@
+#===========
+# Section header
+#===========
+
+Show # %D8 $type->6l $tier->hightier
+	# comment between header and rule
+	LinkedSockets 6 # inline comment
+
+	Rarity Unique
+	SetFontSize 45   
+	
+# comment after the last rule belongs to the top level
+
+#Show # commented-out block
+#	Class "Maps"
+Hide  # two spaces before the comment
+	Class "Gloves"#no space before comment
+    Rarity Normal

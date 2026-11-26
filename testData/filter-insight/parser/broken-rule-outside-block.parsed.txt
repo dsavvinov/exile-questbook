@@ -1,0 +1,7 @@
+bom: no
+L1   condition Class "Maps"
+L2   blank
+L3   block Show
+L4     condition Class "Gloves"
+diagnostics:
+  L1:2 RuleOutsideBlock: Rule outside of a Show/Hide/Minimal block

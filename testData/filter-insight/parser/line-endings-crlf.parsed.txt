@@ -1,0 +1,8 @@
+bom: no
+L1   block Show
+L2     condition Class "Maps"
+L3   blank
+L4   block Hide
+L5     condition Class "Gloves"
+diagnostics:
+  (none)
