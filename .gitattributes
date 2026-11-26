@@ -1,0 +1,5 @@
+* text=auto
+
+# Test data must stay byte-for-byte as committed (real filters use CRLF):
+# no line-ending conversion, ever.
+testData/** -text
