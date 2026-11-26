@@ -77,6 +77,11 @@ export class StateAssignment<T extends StateValue> {
     readonly key: StateKey<T>,
     readonly value: T | undefined,
   ) {}
+
+  /** JSON form, as read by stateAssignmentsFromJson. */
+  toJson(): { state: StateKeyJson; value: T | null } {
+    return { state: this.key.toJson(), value: this.value ?? null };
+  }
 }
 
 export type StateKeyJson =

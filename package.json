@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "tsc -b && eslint . && prettier --check . && vitest run"
+    "check": "tsc -b && eslint . && prettier --check . && vitest run",
+    "questbook": "node --experimental-transform-types --no-warnings=ExperimentalWarning packages/app/src/cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
