@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "packages/test-support" }]
+  "references": [{ "path": "packages/event-bus" }, { "path": "packages/test-support" }]
 }

@@ -30,6 +30,8 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7))
 
+  packages/event-bus: {}
+
   packages/test-support: {}
 
 packages:
