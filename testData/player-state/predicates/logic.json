@@ -1,0 +1,41 @@
+[
+  {
+    "state": "mid-league",
+    "predicate": { "op": "and", "args": [
+      { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": true },
+      { "op": ">=", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }
+    ] },
+    "expected": true
+  },
+  {
+    "state": "league-start",
+    "predicate": { "op": "and", "args": [
+      { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": true },
+      { "op": ">=", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }
+    ] },
+    "expected": false
+  },
+  {
+    "state": "league-start",
+    "predicate": { "op": "or", "args": [
+      { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": true },
+      { "op": "<", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 1 }
+    ] },
+    "expected": true
+  },
+  {
+    "state": "mid-league",
+    "predicate": { "op": "or", "args": [
+      { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": false },
+      { "op": "<", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 1 }
+    ] },
+    "expected": false
+  },
+  { "state": "mid-league", "predicate": { "op": "not", "arg": { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": true } }, "expected": false },
+  {
+    "note": "not over a missing state is true: the comparison is false, so its negation is true",
+    "state": "empty",
+    "predicate": { "op": "not", "arg": { "op": ">=", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 } },
+    "expected": true
+  }
+]

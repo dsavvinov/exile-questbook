@@ -1,0 +1,14 @@
+{
+  "name": "@questbook/player-state",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@questbook/event-bus": "workspace:*"
+  },
+  "devDependencies": {
+    "@questbook/test-support": "workspace:*"
+  }
+}

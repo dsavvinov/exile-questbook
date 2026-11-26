@@ -1,0 +1,6 @@
+[
+  { "state": "mid-league", "predicate": { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": true }, "expected": true },
+  { "state": "league-start", "predicate": { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": true }, "expected": false },
+  { "state": "league-start", "predicate": { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": false }, "expected": true },
+  { "note": "missing state: is false is still false", "state": "empty", "predicate": { "op": "is", "state": { "customFlag": "uberLabDone" }, "value": false }, "expected": false }
+]

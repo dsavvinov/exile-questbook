@@ -1,0 +1,15 @@
+[
+  { "state": "mid-league", "predicate": { "op": "==", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }, "expected": true },
+  { "state": "mid-league", "predicate": { "op": "==", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 4 }, "expected": false },
+  { "state": "mid-league", "predicate": { "op": "!=", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 4 }, "expected": true },
+  { "state": "mid-league", "predicate": { "op": "<", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }, "expected": false },
+  { "state": "mid-league", "predicate": { "op": "<=", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }, "expected": true },
+  { "state": "mid-league", "predicate": { "op": ">", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }, "expected": false },
+  { "state": "mid-league", "predicate": { "op": ">=", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }, "expected": true },
+  { "state": "league-start", "predicate": { "op": ">=", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }, "expected": false },
+  { "state": "mid-league", "predicate": { "op": ">", "state": { "customCounter": "alts" }, "value": 3 }, "expected": true },
+
+  { "note": "missing state: every comparison is false", "state": "empty", "predicate": { "op": "!=", "state": { "stashItemCount": "Divine Orb" }, "value": 1 }, "expected": false },
+  { "note": "missing state: every comparison is false", "state": "empty", "predicate": { "op": "<", "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 }, "expected": false },
+  { "note": "a count of another base type is a different state", "state": "mid-league", "predicate": { "op": ">=", "state": { "stashItemCount": "Divine Vessel" }, "value": 1 }, "expected": false }
+]

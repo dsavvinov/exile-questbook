@@ -1,0 +1,22 @@
+[
+  { "predicate": ">=", "path": "" },
+  { "predicate": [], "path": "" },
+  { "predicate": { "state": { "customCounter": "x" }, "value": 1 }, "path": "op" },
+  { "predicate": { "op": "gte", "state": { "customCounter": "x" }, "value": 1 }, "path": "op" },
+  { "predicate": { "op": ">=", "state": "customCounter:x", "value": 1 }, "path": "state" },
+  { "predicate": { "op": ">=", "state": { "playerLevel": "x" }, "value": 1 }, "path": "state" },
+  { "predicate": { "op": ">=", "state": { "customCounter": "x", "customFlag": "y" }, "value": 1 }, "path": "state" },
+  { "predicate": { "op": ">=", "state": { "customCounter": "" }, "value": 1 }, "path": "state" },
+  { "predicate": { "op": ">=", "state": { "customFlag": "x" }, "value": 1 }, "path": "state" },
+  { "predicate": { "op": ">=", "state": { "customCounter": "x" } }, "path": "value" },
+  { "predicate": { "op": ">=", "state": { "customCounter": "x" }, "value": "3" }, "path": "value" },
+  { "predicate": { "op": "is", "state": { "stashItemCount": "Divine Orb" }, "value": true }, "path": "state" },
+  { "predicate": { "op": "is", "state": { "customFlag": "x" }, "value": 1 }, "path": "value" },
+  { "predicate": { "op": "is", "state": { "customFlag": "x" }, "value": true, "watch": true }, "path": "watch" },
+  { "predicate": { "op": "exists", "state": { "customFlag": "x" }, "value": 1 }, "path": "value" },
+  { "predicate": { "op": "and", "args": [] }, "path": "args" },
+  { "predicate": { "op": "or", "args": { "op": "exists", "state": { "customFlag": "x" } } }, "path": "args" },
+  { "predicate": { "op": "and", "args": [{ "op": "exists", "state": { "customFlag": "x" } }, { "op": "gte" }] }, "path": "args[1].op" },
+  { "predicate": { "op": "not" }, "path": "arg" },
+  { "predicate": { "op": "not", "arg": { "op": "or", "args": [{ "op": "==", "state": { "customCounter": "y" } }] } }, "path": "arg.args[0].value" }
+]

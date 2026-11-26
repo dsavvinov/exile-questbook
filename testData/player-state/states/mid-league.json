@@ -1,0 +1,6 @@
+[
+  { "state": { "stashItemCount": "Offering to the Goddess" }, "value": 3 },
+  { "state": { "stashItemCount": "Divine Orb" }, "value": 12 },
+  { "state": { "customFlag": "uberLabDone" }, "value": true },
+  { "state": { "customCounter": "alts" }, "value": 4 }
+]

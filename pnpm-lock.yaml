@@ -38,6 +38,16 @@ importers:
         specifier: workspace:*
         version: link:../test-support
 
+  packages/player-state:
+    dependencies:
+      '@questbook/event-bus':
+        specifier: workspace:*
+        version: link:../event-bus
+    devDependencies:
+      '@questbook/test-support':
+        specifier: workspace:*
+        version: link:../test-support
+
   packages/test-support: {}
 
 packages:

@@ -1,0 +1,6 @@
+[
+  { "state": "mid-league", "predicate": { "op": "exists", "state": { "customCounter": "alts" } }, "expected": true },
+  { "state": "league-start", "predicate": { "op": "exists", "state": { "customCounter": "alts" } }, "expected": false },
+  { "note": "a false flag still exists", "state": "league-start", "predicate": { "op": "exists", "state": { "customFlag": "uberLabDone" } }, "expected": true },
+  { "note": "a zero count still exists", "state": "league-start", "predicate": { "op": "exists", "state": { "stashItemCount": "Offering to the Goddess" } }, "expected": true }
+]

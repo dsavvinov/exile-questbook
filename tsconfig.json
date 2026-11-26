@@ -1,8 +1,17 @@
 {
   "files": [],
   "references": [
-    { "path": "packages/event-bus" },
-    { "path": "packages/filter-insight" },
-    { "path": "packages/test-support" }
+    {
+      "path": "packages/event-bus"
+    },
+    {
+      "path": "packages/filter-insight"
+    },
+    {
+      "path": "packages/player-state"
+    },
+    {
+      "path": "packages/test-support"
+    }
   ]
 }

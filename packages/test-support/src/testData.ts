@@ -14,3 +14,8 @@ export function testDataPath(relativePath: string): string {
 export function loadTestData(relativePath: string): string {
   return readFileSync(testDataPath(relativePath), "utf8");
 }
+
+/** Reads and parses a JSON file from `testData/`. The type parameter is trusted, not checked. */
+export function loadTestJson<T>(relativePath: string): T {
+  return JSON.parse(loadTestData(relativePath)) as T;
+}
