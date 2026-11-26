@@ -1,0 +1,18 @@
+{
+  "id": "misconfigured-watches",
+  "name": "Reads customFlag a but watches customFlag b",
+  "description": "Shows that only watched states trigger re-evaluation.",
+  "kind": "smart",
+  "predicate": {
+    "op": "is",
+    "state": {
+      "customFlag": "a"
+    },
+    "value": true
+  },
+  "watches": [
+    {
+      "customFlag": "b"
+    }
+  ]
+}

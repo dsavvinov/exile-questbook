@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../event-bus" },
+    { "path": "../filter-insight" },
+    { "path": "../player-state" },
+    { "path": "../test-support" }
+  ]
+}

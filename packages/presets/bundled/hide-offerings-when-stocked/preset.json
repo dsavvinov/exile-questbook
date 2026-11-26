@@ -1,0 +1,18 @@
+{
+  "id": "hide-offerings-when-stocked",
+  "name": "Hide Offerings to the Goddess when stocked",
+  "description": "Stops showing Offerings to the Goddess once the stash holds at least 3.",
+  "kind": "smart",
+  "predicate": {
+    "op": ">=",
+    "state": {
+      "stashItemCount": "Offering to the Goddess"
+    },
+    "value": 3
+  },
+  "watches": [
+    {
+      "stashItemCount": "Offering to the Goddess"
+    }
+  ]
+}

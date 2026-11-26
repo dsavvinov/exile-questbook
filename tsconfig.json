@@ -11,6 +11,9 @@
       "path": "packages/player-state"
     },
     {
+      "path": "packages/presets"
+    },
+    {
       "path": "packages/test-support"
     }
   ]

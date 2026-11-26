@@ -1,0 +1,16 @@
+{
+  "name": "@questbook/presets",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@questbook/event-bus": "workspace:*",
+    "@questbook/filter-insight": "workspace:*",
+    "@questbook/player-state": "workspace:*"
+  },
+  "devDependencies": {
+    "@questbook/test-support": "workspace:*"
+  }
+}

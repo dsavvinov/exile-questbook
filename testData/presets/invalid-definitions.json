@@ -1,0 +1,18 @@
+[
+  { "case": "not an object", "preset": [], "blocks": "Show\n", "reason": "must contain an object" },
+  { "case": "missing id", "preset": { "name": "x", "description": "", "kind": "simple" }, "blocks": "Show\n", "reason": "\"id\" must be a string" },
+  { "case": "bad id", "preset": { "id": "Hide Offerings", "name": "x", "description": "", "kind": "simple" }, "blocks": "Show\n", "reason": "id must be" },
+  { "case": "missing name", "preset": { "id": "x", "description": "", "kind": "simple" }, "blocks": "Show\n", "reason": "\"name\" must be a string" },
+  { "case": "empty name", "preset": { "id": "x", "name": " ", "description": "", "kind": "simple" }, "blocks": "Show\n", "reason": "name must not be empty" },
+  { "case": "unknown kind", "preset": { "id": "x", "name": "x", "description": "", "kind": "clever" }, "blocks": "Show\n", "reason": "\"kind\" must be" },
+  { "case": "unknown field", "preset": { "id": "x", "name": "x", "description": "", "kind": "simple", "priority": 1 }, "blocks": "Show\n", "reason": "unexpected field \"priority\"" },
+  { "case": "predicate on a simple preset", "preset": { "id": "x", "name": "x", "description": "", "kind": "simple", "predicate": { "op": "exists", "state": { "customFlag": "a" } } }, "blocks": "Show\n", "reason": "unexpected field \"predicate\"" },
+  { "case": "invalid predicate", "preset": { "id": "x", "name": "x", "description": "", "kind": "smart", "predicate": { "op": "gte2" }, "watches": [{ "customFlag": "a" }] }, "blocks": "Show\n", "reason": "Invalid predicate at op" },
+  { "case": "watches missing", "preset": { "id": "x", "name": "x", "description": "", "kind": "smart", "predicate": { "op": "exists", "state": { "customFlag": "a" } } }, "blocks": "Show\n", "reason": "\"watches\" must be" },
+  { "case": "watches an invalid state key", "preset": { "id": "x", "name": "x", "description": "", "kind": "smart", "predicate": { "op": "exists", "state": { "customFlag": "a" } }, "watches": ["customFlag:a"] }, "blocks": "Show\n", "reason": "Invalid state key" },
+  { "case": "watches nothing", "preset": { "id": "x", "name": "x", "description": "", "kind": "smart", "predicate": { "op": "exists", "state": { "customFlag": "a" } }, "watches": [] }, "blocks": "Show\n", "reason": "must watch at least one state" },
+  { "case": "blocks don't parse", "preset": { "id": "x", "name": "x", "description": "", "kind": "simple" }, "blocks": "Show\n\tItemLvl >= 5\n", "reason": "blocks line 2: Unknown keyword \"ItemLvl\"" },
+  { "case": "rule outside a block", "preset": { "id": "x", "name": "x", "description": "", "kind": "simple" }, "blocks": "\tClass \"Maps\"\nShow\n", "reason": "blocks line 1" },
+  { "case": "Import", "preset": { "id": "x", "name": "x", "description": "", "kind": "simple" }, "blocks": "Import \"a.filter\"\nShow\n", "reason": "must not contain Import" },
+  { "case": "no blocks", "preset": { "id": "x", "name": "x", "description": "", "kind": "simple" }, "blocks": "# only a comment\n", "reason": "at least one Show/Hide/Minimal block" }
+]

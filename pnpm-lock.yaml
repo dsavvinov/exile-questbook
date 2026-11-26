@@ -48,6 +48,22 @@ importers:
         specifier: workspace:*
         version: link:../test-support
 
+  packages/presets:
+    dependencies:
+      '@questbook/event-bus':
+        specifier: workspace:*
+        version: link:../event-bus
+      '@questbook/filter-insight':
+        specifier: workspace:*
+        version: link:../filter-insight
+      '@questbook/player-state':
+        specifier: workspace:*
+        version: link:../player-state
+    devDependencies:
+      '@questbook/test-support':
+        specifier: workspace:*
+        version: link:../test-support
+
   packages/test-support: {}
 
 packages:
