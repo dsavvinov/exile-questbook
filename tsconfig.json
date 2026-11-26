@@ -5,6 +5,9 @@
       "path": "packages/event-bus"
     },
     {
+      "path": "packages/filter-editor"
+    },
+    {
       "path": "packages/filter-insight"
     },
     {

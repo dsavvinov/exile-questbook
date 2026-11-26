@@ -1,0 +1,4 @@
+# A filter whose first rule has no block
+	Class "Maps"
+Show
+	Class "Currency"

@@ -1,0 +1,11 @@
+# ==== exile-questbook:begin (managed section, do not edit) ====
+# ---- preset: hide-offerings ----
+Hide
+	BaseType == "Offering to the Goddess"
+
+# ==== exile-questbook:end ====
+# A small filter
+Show
+	Class "Currency"
+
+Hide

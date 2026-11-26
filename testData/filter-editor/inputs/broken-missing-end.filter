@@ -1,0 +1,4 @@
+# ==== exile-questbook:begin (managed section, do not edit) ====
+# ---- preset: hide-offerings ----
+Show
+	Class "Currency"
