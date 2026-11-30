@@ -1,0 +1,19 @@
+Use can postpone FilterInterpreter a bit
+
+In filtereditor tests - you say that the test obtains new filter text (which makes hell lot of sense to me). But then why the assert is not just byte-to-byte equality of the new filter text to expected? and the expected filter is golden test data. And it will be easy to review just via diffing input test data to expected golden
+
+player-state: what is "Dependencies"? This is some slab of the design I didn't specify; what is it about?
+Otherwise good, let's ensure the tables are reused as much as posisble and preferably stored in .json files in testdata; makes them easier to read
+
+> 
+
+<pasted_content id="df12">
+player-state / StateUpdater (abstract)
+
+Input: a fake subclass, a fake bus, and the triggering events.
+
+Asserts about what the base class guarantees:
+- runs never overlap; triggers that arrive during a run are combined into a single follow-up run;
+- an error in one run is reported and doesn't stop later runs;
+- after stop(), no further runs happen.
+</pasted_content id="df12">
