@@ -1,0 +1,5 @@
+1 - got it, you're right, B is better
+
+2 - no, third word is too much. The event can just be a verb: `ApplyPreset(id)`, `UnapplyEvent(id)` (clear from the wording that it's an order to execute, not a description of finished state)
+
+3 - yeah, ok for now
