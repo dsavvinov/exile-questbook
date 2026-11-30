@@ -1,0 +1,30 @@
+Use can postpone FilterInterpreter a bit
+
+In filtereditor tests - you say that the test obtains new filter text (which makes hell lot of sense to me). But then why the assert is not just byte-to-byte equality of the new filter text to expected? and the expected filter is golden test data. And it will be easy to review just via diffing input test data to expected golden
+
+player-state: what is "Dependencies"? This is some slab of the design I didn't specify; what is it about?
+Otherwise good, let's ensure the tables are reused as much as posisble and preferably stored in .json files in testdata; makes them easier to read
+
+> 
+
+<pasted_content id="df12">
+player-state / StateUpdater (abstract)
+
+Input: a fake subclass, a fake bus, and the triggering events.
+
+Asserts about what the base class guarantees:
+- runs never overlap; triggers that arrive during a run are combined into a single follow-up run;
+- an error in one run is reported and doesn't stop later runs;
+- after stop(), no further runs happen.
+</pasted_content id="df12">
+
+
+I don't quite understand that. Is that about EventBus/Updaters contract? Shouldn't that be EventBus tests then? Who invokes StateUpdaters?
+
+presets - scripts is the right angle, but let's design explicitly which primitives scripts have and how they look like. 
+> - Every preset includes example items in two lists: "must affect" and "must not affect". For example, a body-armour Hide preset would list unique, fractured, and high-quality body armours under "must not affect".
+That's some new invention; I don't understand it; explain
+
+client-log - ok
+
+app - suggested tests are very fragile, let's postpone all of that, we'll design e2e tests later
