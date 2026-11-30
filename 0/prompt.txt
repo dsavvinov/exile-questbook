@@ -1,0 +1,62 @@
+Did we check official docs? Neversink's filters are golden standards, there should be no error on them, period. They might contain LESS constructions that what is supported, but never MORE 
+
+
+
+<pasted_content id="df12">
+Last login: Wed Nov 25 17:43:25 on ttys014
+No AI provider selected. Please set either OPENAI_API_KEY, AZURE_OPENAI_API_KEY (with AZURE_OPENAI_RESOURCE_NAME and AZURE_OPENAI_DEPLOYMENT_NAME), ANTHROPIC_API_KEY, GEMINI_API_KEY, or DEEPSEEK_API_KEY.
+➜  ~ cd ~/Repos
+➜  Repos l
+      34 +    Rarity Rare
+      35 +    SetBorderColor 255 200 0
+      36 +Show
+      37 +    SocketGroup RGB
+      38 +    Height >2
+      39 +    Class Dagger Wand "Hand" Bow Stave Sceptre
+  ⎿  … +5 files changed
+     testData/filter-insight/parser/guide-sample.parsed.txt
+     testData/filter-insight/parser/operators.filter
+     testData/filter-insight/parser/operators.parsed.txt
+     +2 more
+  ⎿  Allowed by auto mode
+
+⏺ The diffs show exactly the intended changes, and all 7 NeverSink filters still parse with no errors. Amending the parser commit:
+
+  Ran 1 shell command
+
+⏺ The parser now follows the guide you pasted. I amended the parser commit, which is now 6cb353b. pnpm check passes with 72 tests, and all 7 NeverSink filters still parse with no errors and round-trip
+  byte-for-byte.
+
+  Changes to the keyword table:
+  - Removed:
+    - block type Minimal;
+    - operator !=;
+    - conditions ArchnemesisMod, BaseArmour, BaseEnergyShield, BaseEvasion, BaseWard, Scourged;
+    - actions CustomAlertSoundOptional, DisableDropSoundIfAlertSound, EnableDropSoundIfAlertSound.
+  - Added: Prophecy.
+  - Kept, though the guide doesn't list them: NeverSink 8.21.1 uses them, so the parser has to accept them. They're Fated, Foulborn, Imbued, MemoryStrands, TransfiguredGem, UberBlightedMap, UnidentifiedItemTier,
+    Vestigial, ZanaMemory. keywords.ts marks them as a separate group with a link to the guide.
+
+  New parser check: an operator anywhere other than directly after the keyword is now an error. Without it, ItemLevel != 86 would have quietly parsed as ! followed by the values = and 86. It's now reported as
+  Unexpected operator "=".
+
+  New snippets:
+  - guide-sample.filter is the guide's sample filter copied exactly, including its 4-space indents, a trailing space, the Hide block with no conditions, and the inline-comment example. It parses with no errors.
+  - broken-not-in-guide.filter contains !=, a doubled operator, and Minimal. Each produces an error.
+
+  The guide itself is dated. It says it was last updated in 2018 and still has Prophecy, while current filters use 9 conditions it doesn't mention. If a future NeverSink release uses a keyword we don't know, the
+  round-trip test on that filter will flag it as an unknown keyword.
+
+  Still not checked: argument types. The guide's tables specify them, such as SetFontSize taking a number and PlayEffect taking a colour plus optional Temp. That's a separate validation layer, so I'd add it once
+  the editor or interpreter needs it.
+
+  Next is commit 4, FilterEditor with the top-of-file section strategy. Should I continue?
+
+✻ Cogitated for 1m 4s · done 13:14
+▸ plugin panel hidden · ctrl+x ctrl+a or click to show
+                                                                                                                                                                              ✔ Update installed · Restart to update
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Let's alsp check offici
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+</pasted_content id="df12">
