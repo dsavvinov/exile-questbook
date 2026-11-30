@@ -1,0 +1,10 @@
+I dislike one package, we have clear subsystems with boundaries. What's the reason for having one package?
+
+PoE1 only for now
+Section at the top is OK for now; we will probably have dedicated "editor" implementations for well-known filter kinds. This is necessary because Show at the top can't break anything; Hide at the top is potentially dangerous because we might accidentally do a too wide hide. Example: user says "I have a 6-link, I don't need body armours anymore". We do "Hide Body Armour" at the top. And that hides all uniques, all special body armours like fractured bases, overquality bases, etc. Existing filters handle all these nuances. So "raw block at the top" is a fallback, not the primary mode. But we'll start with it
+
+Predicates as data - yes
+
+Filters - see ~/Downloads/FilterBlade. Let's pull it into a dedicated testData folder in our repo, we'll have more of it. 
+
+Game doesn't notice that - yes, I know, we'll leave that (we will in fact provide an overlay button/hotkey that does /reloaditemfilter shortcut in chat, like some AHK macros do)
