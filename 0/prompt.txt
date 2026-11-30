@@ -1,0 +1,3 @@
+>  Each package adds its events to it with TypeScript declaration merging:
+
+What is this? explain in details
