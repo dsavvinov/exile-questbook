@@ -1,0 +1,7 @@
+> What the editor sees of a preset: just PresetBlocks { id, blocks }, where blocks is filter text. filter-insight knows nothing more about presets. The presets package will map its presets onto this shape in commit 7.
+
+Didn't understand it, explain
+
+> One known gap. If a user's filter starts with rule lines that aren't under any Show/Hide header (the parser already reports those as errors), they would attach to our last preset block once the section is placed above them. I'd rather refuse such files than handle the case. Should I add that check now?
+
+this as well
