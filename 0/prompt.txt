@@ -1,0 +1,1 @@
+I think Events should be registered with Bus explicitly, like you can't submit an event you didn't register with it. And then Bus can also report error if someone tries to register a duplciating event, or subscribe to an event nobody registered. Also, you constantly say "kind", but the matter of fact, events have ids, and that's the string everything hinges on.
