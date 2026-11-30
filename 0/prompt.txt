@@ -1,0 +1,56 @@
+the app is essentially three parts:
+- an app for quickly editing the Path of Exile loot filter with some presets
+- a part that scans the player stash tabs to automatically adjust applied presets
+- an overlay/assistance to track and manage the presets 
+
+the core problem being solved is that in Path of Exile loot filter can't work off the context of player situation, while a lot of drops have varied usefulness. 
+
+for example, the Offering to the Goddess is highly valuable at the league start, as it unlocks your uber ascendancy.
+
+but by the end of the league, you probably don't even want to pick them up. 
+
+and in between the value depends on multiple factors: like you probably want a couple of offerings for your twinks, after which you might want to stop picking them up. but then you get into the mood and start spamming alts, and end up using all 5 offerings, so now you want them back on the filter. or you need alt gems - then you need much more offerings.
+
+We will use typescript for the app.
+
+Some important concept/components:
+- FilterInsight, which will govern all manipulations with loot filter. 
+-- Inside, it will have FilterParser that parses the PoE filter syntax
+-- FilterInterpreter (given an item and filter, produce result of match) 
+-- and FilterEditor (works on top of parser, allows editing of filters)
+
+- The core concept is "filter preset" - it's just a set of filter conditions that can be applied or unapplied to the filter. 
+-- We distinguish a "Simple preset", which is literally a set of these conditions, and "Smart preset" which is a "Simple preset" + "Player predicate"
+-- all filter presets can be applied or unapplied - meaning physically writing/removing their blocks into file. This is not the action users do, but it's a concept that is communicated to them (e.g. in UI)
+-- then, all filters smart can be enabled/disabled. This is the action that the users do. Enabling/disabling Simple preset just applies/unapplies it. Enabling smart filter doesnt necessarily mean it is applied - it means it will check player state to potentially apply/unapply it's content depending on the predicate evaluation.
+
+- "Player predicate" is a computable predicate on "Player state". "
+- Player state" is a model of player's state. 
+-- There is a major part - PlayerStashesState (provided by stash scanning) 
+-- and PlayerCustomState that allows players/presets authors to create an add custom states that are not easily traceable from the API, e.g. "Player completed uber lab"
+
+- StateUpdater - abstract class that, when launched, can update player state. We will have multiple different implementations of updaters.
+-- For now, we won't have any implementations right away; we'll add some in subsequent commits
+
+- The whole app is very asynchronous. Let's use an EventBus pattern - various clients (UI, background scanners) can post different events, then other clients (StateUpdaters, etc.) subscribe to a particular event kind they're interested in and process it
+-- That's how we decide on the frequency of StateUpdater runs: it subscribes to an event it deems necessary for refresh
+-- We will have couple of simple events, like "Enable/DisablePreset(presetId)", or StateChanged(stateId)
+-- We will have also have a ClientLogScanner that will read client.txt that the game writes. It will parse it and emit events like "ZoneChangedEvent". Most of the StateUpdaters resync the state  by ZoneChangedEvent
+-- SmartPresets subscribe to StateChanged for the state they're interested in
+
+- app has a concept of "Currently managed filter" - it's a .filter on the disk that the app edits
+
+So, the simplest flow is something like this:
+
+1. Player installs the app
+2. They select .filter file (Managed filter)
+3. We parse it via FilterInsight.Parser, check that we can parse it
+4. App has a set of filter presets (for simplicity, pre-bundled for now)
+5. Player enables presets of their choice
+6. The app edits the managed filter by applying the presets that should be applied
+
+Then:
+1. Player plays the game 
+2. Basic player actions events (like ZoneChanged) fire, triggered StateUpdaters (in future - something like stash rescan via API)
+3. StateUpdaters change state, firing StateChanged events
+4. SmartPresets trigger by StateChanged events, changing their applied state potentially and interacting with the FilterEditor to edit files
