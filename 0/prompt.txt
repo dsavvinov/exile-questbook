@@ -1,0 +1,6 @@
+> So filter-insight defines a small type with just those two fields:
+> interface PresetBlocks { id: string; blocks: string }
+
+Bullshit. That's exactly "filter-insight depends on presets back (but we hacked it)". 
+
+The correct approach is to split filter-insight: basic filter facilities and editor.
