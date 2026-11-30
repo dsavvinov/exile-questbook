@@ -1,0 +1,8 @@
+Yes. Also, let's discuss testing strategy for each package first. I want to know:
+
+- shape of the test: what kind of inputs tests take, which outputs of the system they assert
+- particular data we use for input-output pairs
+
+Example: FilterParser should be something like:
+- test kind: lootfilter integration. Takes an existing loot filter, parses it. ensures no errors/broken/unparsed blocks. Renders it back from the internal parsed representation. Compares parse-render roundtrip
+- input-output pairs: neversink filters for different strictnesses
