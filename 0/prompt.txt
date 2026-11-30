@@ -1,0 +1,1 @@
+I think zed delta was working in this repo and was supposed to attach something (session messages?) to commit. Help me to investigate
