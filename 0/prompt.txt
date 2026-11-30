@@ -1,0 +1,5 @@
+Something weird
+
+a. There was no concept of "commands". Is it just `expect(h.events)`, or there's something more smart going on?
+
+b. if it's just events, why we don't construct them in the list we assert?
