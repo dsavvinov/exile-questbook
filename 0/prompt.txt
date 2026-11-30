@@ -1,0 +1,11 @@
+>  A preset object is a fixed definition. Enabled/applied state lives in PresetManager. You described smart presets as subscribing to StateChanged themselves. Instead, the manager holds one subscription per enabled smart preset, limited to that preset's watched states. The behaviour is what you described, but the preset objects never change, so they can be shared freely, for example between tests.
+
+Haven't got this
+
+>  New event AppliedPresetsChanged { presetIds }. The manager publishes it whenever the set of applied presets changes, and the app will listen for it to rewrite the filter file.
+
+Makes sense, but something is wrong with naming/modelling. If I see `AppliesPresetsChanged(id1, id2, id2)`, should I remove these presets, or add back?
+
+> The stock threshold of 3
+
+Wtf is stock threshold
