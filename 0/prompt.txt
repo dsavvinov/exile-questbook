@@ -1,0 +1,3 @@
+> One choice to confirm: handlers receive just the payload (({ presetId }) => ...), not the whole event, because the handler already knows which type it subscribed to. If you'd rather handlers get the full event value, it's a small change.
+
+Yes, of course handlers receive full paylod, ffs. We have classes and types not to tear them to parts over the whole program. God sake
