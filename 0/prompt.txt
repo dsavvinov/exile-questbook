@@ -1,0 +1,3 @@
+> - Tokens are matched by object identity, not by their name string. Two tokens with the same kind are still different events, and the name is only used in logs.
+
+Very suspicious. Why not name string?
