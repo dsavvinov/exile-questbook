@@ -1,0 +1,11 @@
+About filter editor testdata - no, don't pull FULL case into .json. In particular, it requires annoying interpreting of presets/strategy references (and it will also require this from people reading the testdata). .filter are in test-data, bundled presets can be some data as well, but test case loads both in the code. And of course it just references startegy in code insterad of going in a roundabout way through string literal on disk
+
+About updating goldens - always update, but throw an error if the diff was found. This is general rule for all golden-file tests in repo. It doesn't make sense to fail the test but not write the diff - you already signalled the problem is there, and the testdata is in VCS (so you will need to consciouscly commit in anyways), there's no way additional barrier of explicit UPDATE_GOLDEN=1 adds anything except for friction/annoyance.
+
+About dependencies - got it. (a) is better for now - more explicit stuff, can add smart inference later
+
+StateUpdater - agree
+
+examples - ok
+
+scripts - why they're json files? Why not in-code entities? Will be 1000 times more readable
