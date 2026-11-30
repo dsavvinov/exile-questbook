@@ -1,0 +1,1 @@
+Also why constructor accepts dict instead of just values?
