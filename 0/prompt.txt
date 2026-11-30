@@ -1,0 +1,1 @@
+Let's read the loot filter guide/grammar https://www.poewiki.net/wiki/Guide:Item_filter_guide instead of relying on the memory. As long as we're compliant with it and parse the test data fine, then it's OK
